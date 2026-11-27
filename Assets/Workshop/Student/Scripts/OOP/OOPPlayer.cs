@@ -22,6 +22,10 @@ namespace Solution
             inventory = GetComponent<Inventory>();
             moveAction = InputSystem.actions.FindAction("Move");
             fireAction = InputSystem.actions.FindAction("Attack");
+            if (actionHistoryManager != null)
+            {
+                actionHistoryManager.SaveStateForUndo(new Vector2(positionX, positionY));
+            }
         }
 
         public void Update()
@@ -71,7 +75,10 @@ namespace Solution
             base.Move(direction);
             mapGenerator.MoveEnemies();
             // Save the state AFTER the move
-      
+            if (actionHistoryManager != null)
+            {
+                actionHistoryManager.SaveStateForUndo(new Vector2(positionX, positionY));
+            }
         }
 
         public void UseFireStorm()
